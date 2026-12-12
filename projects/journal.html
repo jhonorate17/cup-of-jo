@@ -42,7 +42,7 @@
 
     <div class="journal-header">
       <h1>Learning Blender · My Journal</h1>
-      <p class="journal-counter" id="journal-counter">Entry 10 · 10</p>
+      <p class="journal-counter" id="journal-counter">Entry 01 · 10</p>
     </div>
 
     <div class="journal-entry-nav" id="journal-entry-nav"></div>
@@ -205,6 +205,8 @@ The work itself was mostly about simplicity, building the scene from scratch and
       }
     ];
 
+    entries.reverse(); // Now I is first, X is last
+
     let current = 0;
 
     const mainImg    = document.getElementById('journal-main-img');
@@ -234,8 +236,8 @@ The work itself was mostly about simplicity, building the scene from scratch and
       current = index;
       const entry = entries[index];
 
-      // Dynamic calculation for correct entry number representation (10 down to 01)
-      const displayNum = entries.length - index;
+      // Entry number counts up now (01 up to 10)
+      const displayNum = index + 1;
       counter.textContent = `Entry ${String(displayNum).padStart(2, '0')} · ${entries.length}`;
       navLabel.textContent = entry.title;
 
@@ -279,7 +281,7 @@ The work itself was mostly about simplicity, building the scene from scratch and
       if (e.key === 'ArrowRight' && current < entries.length - 1) renderEntry(current + 1);
     });
 
-    // Renders the first element in the reversed list (Entry X)
+    // Renders the first element in the reversed list (Entry I)
     renderEntry(0);
   </script>
 
