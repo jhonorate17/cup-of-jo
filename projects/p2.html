@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+    }
+  }
+  </script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Intro To Animation · Cup of Jo</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="nav">
+    <div class="nav-inner nav-triptych">
+
+      <a href="../index.html" class="nav-logo-left">
+<canvas id="logo-canvas"
+  data-model="../models/jo.glb">
+</canvas>
+      </a>
+
+      <span class="nav-wordmark-center">Cup of Jo</span>
+
+      <div class="nav-links">
+        <a href="../projects.html" class="active">Projects</a>
+        <a href="../posts.html">Posts</a>
+        <a href="../about.html">About</a>
+      </div>
+
+    </div>
+  </nav>
+
+  <main class="container">
+
+    <div class="journal-header">
+      <h1>Intro To Animation · The Class</h1>
+    </div>
+
+    <div class="journal-entry-nav" id="journal-entry-nav"></div>
+
+    <div class="journal-wrap">
+<div class="journal-text" id="journal-text"></div>
+    </div>
+
+    <div class="back-link">
+      <a href="../projects.html">← Back to Projects</a>
+    </div>
+
+  </main>
+
+  <script>
+    // ── EDIT THIS: all the page text and videos live here ──
+    const entries = [
+      {
+        content: `
+This semester I took Introduction to Animation (NM 312, Fall 2026). I went in as a modeler, and came out with a lot more respect for animators. Below are my four main assignments, in order, all made in Blender.
+
+<span class="journal-section-label">Assignment 1 of 4</span>
+<h3 class="journal-entry-title">Master Study: Beauty and the Beast</h3>
+<div class="journal-video">
+  <iframe src="https://www.youtube.com/embed/t1_3epgUVDM?si=OyF2prtAGzKhlEuN" title="Copying a Master: Beauty and the Beast in 3D" allowfullscreen></iframe>
+</div>
+<p style="margin-top:0.75rem;">Video has a copyright because of side by side footage! Up on my youtube, just click!! <br><br> After a few weeks of learning the basics of animated movement, our task was to copy a master of 2D animation in 3D. I recreated the clip from Disney&rsquo;s original <em>Beauty and the Beast</em> where the Beast transforms back into a man, shown side by side with the original.</p>
+
+<span class="journal-section-label">Assignment 2 of 4</span>
+<h3 class="journal-entry-title">Short Demo: Skater Animation Test</h3>
+<div class="journal-video">
+  <iframe src="https://www.youtube.com/embed/3oVRNwbeKiA?si=YHrdED4e-npR1zbR" title="Skating Demo" allowfullscreen></iframe>
+</div>
+<p style="margin-top:0.75rem;">An original animation demonstrating movement in space and fluidity, while starting to dive into the 12 principles of animation. I animated a character skating, loosely inspired by a clip of competitive skating I had seen from the Olympics.</p>
+
+<span class="journal-section-label">Assignment 3 of 4</span>
+<h3 class="journal-entry-title">Scene Creation: Rigs, Particles & Shattering Arm</h3>
+<div class="journal-video">
+  <iframe src="https://www.youtube.com/embed/GcjRux-FVPw?si=Vcup1yI1raLZykG0" title="Battle Scene" allowfullscreen></iframe>
+</div>
+<p style="margin-top:0.75rem;">Using the 12 principles to get creative and convey our rig in a scene, I took it a step further and made an <em>Elden Ring</em>-inspired fight scene. It features changes in timing, my first attempt at particle and scatter effects, and a slow-motion arm shatter that took three separate custom rigs.</p>
+
+<span class="journal-section-label">Assignment 4 of 4</span>
+<h3 class="journal-entry-title">Intro Final: Machine to Mech</h3>
+<div class="journal-video">
+  <iframe src="https://www.youtube.com/embed/EnlnYQf04gY?si=EA-LbgzeVXhntmmT" title="Final: Machine to Mech" allowfullscreen></iframe>
+</div>
+<p style="margin-top:0.75rem;">The task for the final was to animate a character attempting to get a gumball from a gumball machine. I put a more ridiculous spin on it by transforming the gumball machine into a full mech. The most fun I had all semester.</p>
+        `
+      }
+    ];
+
+    let current = 0;
+
+    const textWrap   = document.getElementById('journal-text');
+    const entryNav   = document.getElementById('journal-entry-nav');
+
+    function updateEntryNav(index) {
+      entryNav.querySelectorAll('button').forEach((btn, i) => {
+        btn.classList.toggle('active', i === index);
+      });
+    }
+
+    function renderEntry(index) {
+      current = index;
+      const entry = entries[index];
+
+      textWrap.innerHTML = `
+        <div class="journal-body">${entry.content}</div>
+        ${entry.extra || ''}
+      `;
+      textWrap.classList.remove('fade-in');
+      void textWrap.offsetWidth;
+      textWrap.classList.add('fade-in');
+
+      updateEntryNav(index);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    renderEntry(0);
+  </script>
+
+  <script type="module" src="../js/logo3d.js"></script>
+</body>
+</html>
